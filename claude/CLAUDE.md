@@ -523,6 +523,7 @@ Examples:
 - Security → `security-review`
 - Prisma and PostgreSQL → `prisma-postgres` / `prisma-client-api`
 - Git commits → `commit`
+- Pull requests → `pull-request`
 
 Use relevant installed Karpathy and Superpowers workflows where appropriate.
 

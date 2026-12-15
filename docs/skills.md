@@ -27,7 +27,7 @@ A skill is a folder with a `SKILL.md`. Claude Code reads only its name and one-l
  code-optimizer: separate path. Plan first, measure first, remove dead code, optimize.
 ```
 
-## The ten skills
+## The eleven skills
 
 | Skill | Edits code? | Stops for approval? | Output |
 |---|---|---|---|
@@ -41,6 +41,7 @@ A skill is a folder with a `SKILL.md`. Claude Code reads only its name and one-l
 | `code-optimizer` | Phase 6 only | Yes, by numbered change ID | Findings with risk levels, then only the approved changes |
 | `create-issue` | No | Preview on request | Issue number and link |
 | `commit` | No | Not applicable | One commit message |
+| `pull-request` | No | Never merges; waits for you after raising | Safety check, a commit-by-commit PR description, the PR link |
 
 ## Rules every skill shares
 

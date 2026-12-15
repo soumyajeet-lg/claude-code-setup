@@ -9,7 +9,7 @@ Claude Code is fast, and a fast agent in a real codebase needs boundaries. This 
 | **Engineering rules** | Tells Claude how to think: read first, keep changes small, verify before claiming success. Based on Andrej Karpathy's engineering style. | `claude/CLAUDE.md` (template) |
 | **Guards** | Scripts that run before and after Claude's actions. They block destructive commands, ask before risky ones, check edits for secrets and unsafe SQL, and stop Claude from finishing while type checks or related tests fail. | `guards/` |
 | **Settings** | Wires the guards in, denies force-push, asks before reading `.env`, and sets rules for auto mode. | `claude/settings.example.json` |
-| **Skills** | Ten playbooks Claude loads when the task matches: bug fixing, debugging, investigation, features, code review, security review, testing, optimization, issues and commit messages. | `skills/` |
+| **Skills** | Eleven playbooks Claude loads when the task matches: bug fixing, debugging, investigation, features, code review, security review, testing, optimization, issues, commit messages and pull requests. | `skills/` |
 
 Rules are advice, and Claude can still make mistakes. Guards are enforcement, and they run whatever Claude decides. That difference is why this setup has both. See [how it works](docs/how-it-works.md).
 
@@ -106,6 +106,7 @@ Details and limits are in [docs/guards.md](docs/guards.md).
 | `code-optimizer` | Plan-first cleanup, dead-code removal and measured optimization. |
 | `create-issue` | A duplicate-checked, self-explanatory issue. |
 | `commit` | A commit message in the format `#<issue> - <TYPE>: <summary>`. |
+| `pull-request` | Checks the change is safe, writes a plain commit-by-commit description with no AI mentions, opens the PR and returns the link. Never merges. |
 
 How they fit together is in [docs/skills.md](docs/skills.md).
 
@@ -144,6 +145,7 @@ Security            Code Review
 | 3. Validate | Three checks at the same time, summaries only | `testing`, `security-review`, `code-review` | Three summaries come back |
 | 4. Final review | A senior-level pass over all changes. Claude fixes gaps and reruns checks. | `code-review`, `testing` | Gaps are fixed and checks pass. Nothing is committed. |
 | 5. Commit and push | A commit only if every check passed | `commit` (and `create-issue` if no issue exists) | A gate fails, or you approve the commit and push |
+| 6. Pull request (instead of, or after, step 5 if your team reviews through PRs) | A safe, readable PR | `pull-request` | The PR is open and you have the link. It is never merged for you. |
 
 Testing can run at the same time as the two reviews to save time. The step 3 prompt below does that.
 
@@ -278,6 +280,36 @@ If there are conflicts, stop and ask.
 Return:
 Issue link, commit hash, branch pushed, one-line summary.
 ```
+
+</details>
+
+<details>
+<summary><b>Step 6. Open a pull request</b></summary>
+
+Use this when your team reviews changes through pull requests.
+
+```
+Use the pull-request skill.
+
+Raise a pull request for the current branch into <base-branch>.
+
+Before raising it, check that it is safe:
+- Only changes for this issue are included.
+- No existing logic or flow is removed or changed without a reason.
+- No regressions, logical gaps or failing tests. Lint, type check and build pass.
+
+If anything fails, stop and report. Do not raise the PR.
+
+In the description, summarize each commit in one plain line.
+Do not mention any AI or tool.
+
+Do not merge anything. Wait for my approval.
+
+Return:
+PR link and a short summary.
+```
+
+The skill checks the whole diff against the base branch, runs lint, type check, build and tests, and runs `code-review` (plus `security-review` when the change touches auth, input, money or tenant data). It then pushes only your feature branch, opens the PR, and returns the link. It never merges, approves or turns on auto-merge. When you are ready, tell it to merge that PR, and it will check that the required checks are green first.
 
 </details>
 
