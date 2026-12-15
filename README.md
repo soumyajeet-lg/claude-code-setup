@@ -109,6 +109,200 @@ Details and limits are in [docs/guards.md](docs/guards.md).
 
 How they fit together is in [docs/skills.md](docs/skills.md).
 
+## How to use the skills
+
+Give Claude one small step at a time, name the skill, and say what it must not do. Every step ends at a stop, so you stay in control.
+
+```
+Issue
+  |
+  v
+Main Agent
+  |--- Investigate
+  |--- Debug
+  |--- Implement
+  |
+  +---------------------+
+  v                     v
+Security            Code Review
+  |                     |
+  +----------+----------+
+             v
+          Testing
+             |
+             v
+        Final Review
+             |
+             v
+          Commit
+```
+
+| Step | You ask for | Skills used | Claude stops when |
+|---|---|---|---|
+| 1. Plan | A plan, with "do not modify code yet" | `debug` for a bug, `feature` for new work | The plan is ready. You approve it. |
+| 2. Implement | The fix or feature | `bug-fix`, or `feature` after you reply "approved" | The change is made and tested locally |
+| 3. Validate | Three checks at the same time, summaries only | `testing`, `security-review`, `code-review` | Three summaries come back |
+| 4. Final review | A senior-level pass over all changes. Claude fixes gaps and reruns checks. | `code-review`, `testing` | Gaps are fixed and checks pass. Nothing is committed. |
+| 5. Commit and push | A commit only if every check passed | `commit` (and `create-issue` if no issue exists) | A gate fails, or you approve the commit and push |
+
+Testing can run at the same time as the two reviews to save time. The step 3 prompt below does that.
+
+**Tips**
+- Replace `<number>`, `<integration-branch>` and the like with your own values.
+- Send one step per message. Read the result, then say "approved" or "go ahead".
+- Skills must be installed first (setup step 3). Name the skill in the prompt so Claude uses it.
+- The guards still ask before every commit and push. Approve them there.
+- Branch names in step 5 are examples. Use your own, and keep `main` out of the list of places Claude may push.
+
+<details>
+<summary><b>Step 1. Plan (copy and paste)</b></summary>
+
+For a bug:
+
+```
+Use the debug skill.
+
+Read issue #<number>.
+
+Create a debugging plan.
+
+Investigate the root cause only.
+
+Do not modify code yet.
+```
+
+For a new feature:
+
+```
+Use the feature skill.
+
+Read issue #<number> (<issue URL>).
+
+Understand the requirements and existing architecture.
+
+Create a simple implementation plan.
+
+Do not modify code yet.
+```
+
+</details>
+
+<details>
+<summary><b>Step 2. Implement</b></summary>
+
+```
+Use the bug-fix skill.
+
+Implement the proposed fix.
+
+Keep changes minimal.
+
+Do not modify unrelated files.
+```
+
+For a feature, reply `approved` to the plan. The `feature` skill then implements it.
+
+</details>
+
+<details>
+<summary><b>Step 3. Validate with parallel subagents</b></summary>
+
+```
+Use parallel subagents.
+
+Testing agent:
+Run the testing skill.
+
+Security agent:
+Run the security-review skill.
+
+Review agent:
+Run the code-review skill.
+
+Run them simultaneously and return only the summaries.
+```
+
+</details>
+
+<details>
+<summary><b>Step 4. Final review of backend changes</b></summary>
+
+Use this after the three checks pass and before you commit. It is written for backend and API work. For frontend-only changes, remove the Postman and Swagger lines.
+
+```
+Validate the backend code
+Review all current changes like a Senior Staff Engineer.
+
+Verify that:
+- Unit, integration, and automated tests are added and passing.
+- Postman scripts and API tests are updated.
+- Swagger documentation reflects all API changes.
+- Edge cases and failure scenarios are properly handled.
+- No existing functionality is broken.
+- Changes are regression-free, secure, and production-ready.
+
+Identify and fix any gaps, then rerun the relevant tests and checks.
+
+Do not commit or push changes.
+```
+
+Unlike step 3, this one lets Claude edit code to close gaps, so read the diff afterwards. The guards still apply, and "Do not commit or push" keeps it from going further. If your project uses other tools, say so in the prompt (for example OpenAPI instead of Swagger, or Bruno instead of Postman).
+
+</details>
+
+<details>
+<summary><b>Step 5. Commit and push</b></summary>
+
+```
+Use the commit skill only if all checks pass.
+
+Gate:
+Confirm the testing, security-review, and code-review summaries report no failures, regressions, or blocking findings.
+Confirm `git diff` contains only changes for this issue.
+If anything fails or looks unrelated, stop and report. Do not commit.
+
+Issue:
+Use issue #<number> if given.
+If no issue exists, search with `gh issue list --search "<keywords>" --state all`.
+If none matches, create one with the create-issue skill and assign it to me (`--assignee @me`).
+
+Commit:
+Stage only files related to this fix.
+Use the commit skill and reference the issue (e.g. "Fixes #<number>").
+
+Push:
+Push only to `<integration-branch>` (for example `development` or `develop`, whichever exists).
+Never push to main, master, or staging. Never force-push.
+If there are conflicts, stop and ask.
+
+Return:
+Issue link, commit hash, branch pushed, one-line summary.
+```
+
+</details>
+
+<details>
+<summary><b>Speed up a slow backend: missing indexes and query performance</b></summary>
+
+```
+Use the debug skill and the code-optimizer skill.
+
+Check which database indexes are missing for better search and query performance.
+Keep indexes minimal: they should make reads much faster without making writes noticeably slower.
+Make no logical changes.
+Improve code performance so it holds up at high scale.
+
+Create a debugging plan.
+
+Investigate the root cause only.
+
+Do not modify code yet.
+```
+
+What you get back is a plan, not changes. Ask that every proposed index names the query it serves (the filter, sort or join) and what it costs on writes, then approve items one by one by their ID. Index changes should go through a reviewed migration. The guards ask before a migration is applied, and they block edits to migrations that are already committed.
+
+</details>
+
 ## Other guides
 
 - [How it works](docs/how-it-works.md): the layers, and what each setting does and why.
