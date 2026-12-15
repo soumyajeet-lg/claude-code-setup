@@ -116,6 +116,7 @@ How they fit together is in [docs/skills.md](docs/skills.md).
 - [Skills](docs/skills.md): how the skills combine, and the rules they share.
 - [Customizing](docs/customizing.md): what to change for your stack and team.
 - [Plugins](docs/plugins.md): recommended plugins and install commands.
+- [graphify](docs/graphify.md): optional code knowledge graph, what it is for and how to use it.
 - [New device](docs/new-device.md): moving this setup to another machine, and keeping the repo in sync.
 
 ## Update, undo, troubleshoot

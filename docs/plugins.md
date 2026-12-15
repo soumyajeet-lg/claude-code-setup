@@ -46,7 +46,7 @@ Most connector plugins ask you to authenticate the first time you use them.
 
 ## Skills from other authors
 
-Some popular skills are not part of this repo because they belong to their authors: `graphify` (code knowledge graph), `find-skills`, `vgx-pfix` (prompt review) and the Prisma skills. Install them from their own sources or marketplaces if you want them.
+Some popular skills are not part of this repo because they belong to their authors: `graphify` (code knowledge graph, see [graphify.md](graphify.md)), `find-skills`, `vgx-pfix` (prompt review) and the Prisma skills. Install them from their own sources or marketplaces if you want them.
 
 ## Overlap to watch for
 
