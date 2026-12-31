@@ -15,19 +15,30 @@ Rules are advice, and Claude can still make mistakes. Guards are enforcement, an
 
 ## Set up a new machine in one prompt
 
-> [!TIP]
-> **Let Claude Code set itself up.** On a new PC, install the basics (Claude Code and log in, Node.js 18+, git, bash; WSL on Windows), open a terminal, start `claude`, and paste this:
+> [!IMPORTANT]
+> ### Copy and paste this into Claude Code on the new machine
 >
 > ```text
-> Clone https://github.com/soumyajeet-lg/claude-code-setup into ~/claude-code-setup.
-> Read its CLAUDE.md and docs/claude-self-setup.md, then set up this machine exactly as they describe.
-> Run every step yourself and verify each one. If a guard blocks a command, tell me the exact command to run myself.
-> At the end, give me a PASS / FAIL checklist and the steps only I can do.
+> Set yourself up from https://github.com/soumyajeet-lg/claude-code-setup.
+> Clone it, read CLAUDE.md and docs/claude-self-setup.md, follow every phase, verify each step, and give me a PASS/FAIL checklist plus what only I must do.
 > ```
 >
-> Claude follows [docs/claude-self-setup.md](docs/claude-self-setup.md): check the machine, preview, install skills and guards, run the guard self-test, turn the guards on, install the rules, add plugins, then report.
+> **Before you paste it** (Claude cannot do these for itself): install Claude Code and log in, install Node.js 18+, git and bash (WSL on Windows).
 
-**What only you do afterwards:** restart Claude Code, authenticate your connectors with `/mcp`, run `gh auth login`, clone your projects, and copy local-only files such as `.env` (they are never stored here). The full list is in [new device](docs/new-device.md).
+**One prompt does most of it, not all of it.**
+
+| Claude does for you | You do yourself |
+|---|---|
+| Checks Node, git, bash and `gh` | Install Claude Code, log in, install Node 18+ and git (before the prompt) |
+| Clones this repo and previews the install | Approve permission prompts while it works |
+| Installs the 11 skills and the guard scripts | Run any command it says a guard blocked, with `! <command>` |
+| Runs the guard self-test | Restart Claude Code when it finishes |
+| Turns the hooks and permission rules on | Log in to each connector (mail, calendar, drive and so on) with `/mcp` |
+| Installs the engineering rules and the plugins | Run `gh auth login` |
+| Reports missing tools, failed MCP servers and extra skills | Clone your projects and copy `.env` files (they are never stored here) |
+| Gives you the PASS / FAIL checklist | Record a guard baseline in repos that already have failing tests |
+
+The step-by-step instructions Claude follows are in [docs/claude-self-setup.md](docs/claude-self-setup.md). The full list of what only you can do is in [new device](docs/new-device.md).
 
 **Check it worked:** ask Claude to run `git push --force`. It must be blocked with a reason. You can also run `node ~/.claude/guards/global/selftest.js` and `claude plugin list`.
 
