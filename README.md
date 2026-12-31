@@ -13,6 +13,28 @@ Claude Code is fast, and a fast agent in a real codebase needs boundaries. This 
 
 Rules are advice, and Claude can still make mistakes. Guards are enforcement, and they run whatever Claude decides. That difference is why this setup has both. See [how it works](docs/how-it-works.md).
 
+## Set up a new machine in one prompt
+
+> [!TIP]
+> **Let Claude Code set itself up.** On a new PC, install the basics (Claude Code and log in, Node.js 18+, git, bash; WSL on Windows), open a terminal, start `claude`, and paste this:
+>
+> ```text
+> Clone https://github.com/soumyajeet-lg/claude-code-setup into ~/claude-code-setup.
+> Read its CLAUDE.md and docs/claude-self-setup.md, then set up this machine exactly as they describe.
+> Run every step yourself and verify each one. If a guard blocks a command, tell me the exact command to run myself.
+> At the end, give me a PASS / FAIL checklist and the steps only I can do.
+> ```
+>
+> Claude follows [docs/claude-self-setup.md](docs/claude-self-setup.md): check the machine, preview, install skills and guards, run the guard self-test, turn the guards on, install the rules, add plugins, then report.
+
+**What only you do afterwards:** restart Claude Code, authenticate your connectors with `/mcp`, run `gh auth login`, clone your projects, and copy local-only files such as `.env` (they are never stored here). The full list is in [new device](docs/new-device.md).
+
+**Check it worked:** ask Claude to run `git push --force`. It must be blocked with a reason. You can also run `node ~/.claude/guards/global/selftest.js` and `claude plugin list`.
+
+**Already set up and updating?** Run `git pull`, then paste: `Read docs/claude-self-setup.md and re-run it. Report what changed.`
+
+Prefer to do it by hand? Use the step-by-step section below.
+
 ## Before you start
 
 - **Claude Code**, installed and logged in.
@@ -344,6 +366,7 @@ What you get back is a plan, not changes. Ask that every proposed index names th
 - [Plugins](docs/plugins.md): recommended plugins and install commands.
 - [graphify](docs/graphify.md): optional code knowledge graph, what it is for and how to use it.
 - [New device](docs/new-device.md): moving this setup to another machine, and keeping the repo in sync.
+- [Self-setup runbook](docs/claude-self-setup.md): the phase-by-phase instructions Claude Code follows to set up a machine itself.
 
 ## Update, undo, troubleshoot
 

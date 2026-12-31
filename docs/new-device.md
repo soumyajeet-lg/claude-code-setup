@@ -2,6 +2,8 @@
 
 This repo is the source of truth for your setup, so a new machine takes a few minutes.
 
+**Fastest way:** let Claude Code do it. Use the one-prompt box in the [README](../README.md#set-up-a-new-machine-in-one-prompt), which sends Claude through [claude-self-setup.md](claude-self-setup.md). The checklist below is the same work done by hand.
+
 ## Checklist
 
 **1. Install the basics**
