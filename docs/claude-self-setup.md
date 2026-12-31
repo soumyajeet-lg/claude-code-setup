@@ -108,6 +108,16 @@ Check with `claude plugin list`.
 
 Optional: graphify, a code knowledge graph (see [graphify](graphify.md)). Install only if the person asks: `uv tool install graphifyy` (or `pipx install graphifyy`), then `graphify install`.
 
+## Phase 6b: the rest of the daily toolkit
+
+Read [daily-toolkit.md](daily-toolkit.md). Check what is missing and report it. Do not install without asking the person:
+
+- Tools in section 2 of that file (`gh`, `uv` or `pipx`): report present or missing.
+- Plugin MCP servers in section 4: run `claude plugin list` and report any that failed to start, with the error text.
+- Extra skills in section 5: `graphify` only if the person asked. For `find-skills` and `vgx-pfix`, ask where they should come from. Do not guess a source.
+
+Never try to authorize an account connector yourself. That is the person's step.
+
 ## Phase 7: report, and what only the person can do
 
 Print a checklist. Mark each line PASS, FAIL or SKIPPED, with the reason for anything not PASS.
@@ -121,6 +131,7 @@ Print a checklist. Mark each line PASS, FAIL or SKIPPED, with the reason for any
 | Hooks registered in `settings.json` | phase 4 check |
 | `CLAUDE.md` installed or merged | phase 5 |
 | Plugins installed | `claude plugin list` |
+| Daily toolkit gaps (tools, MCP servers, extra skills) | phase 6b |
 | Backup folder | path from phase 2 |
 
 Then tell the person the steps that only they can do:

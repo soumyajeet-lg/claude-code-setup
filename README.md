@@ -366,6 +366,7 @@ What you get back is a plan, not changes. Ask that every proposed index names th
 - [Plugins](docs/plugins.md): recommended plugins and install commands.
 - [graphify](docs/graphify.md): optional code knowledge graph, what it is for and how to use it.
 - [New device](docs/new-device.md): moving this setup to another machine, and keeping the repo in sync.
+- [Daily toolkit](docs/daily-toolkit.md): every tool, plugin, MCP server, connector and extra skill this setup uses, and which ones only you can authorize.
 - [Self-setup runbook](docs/claude-self-setup.md): the phase-by-phase instructions Claude Code follows to set up a machine itself.
 
 ## Update, undo, troubleshoot
